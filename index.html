@@ -1,122 +1,300 @@
 <!DOCTYPE html>
-<html lang="zh-CN">
+<html lang="zh-CN" theme="day">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Bili等级计算器</title>
-    <link rel="stylesheet" href="styles.css">
-    <link rel="icon" href="favicon.png" type="image/x-icon">
-    <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css">
-    <!--适配iPhone添加标签-->
-    <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
-    <meta name="apple-mobile-web-app-title" content="Bili等级计算器">
+  <!-- ===== 基础元信息 ===== -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>Bili等级计算器 · Haoの工具站</title>
+  <meta name="description" content="B站经验值与等级升级天数计算工具，支持每日任务、大会员与硬币规划。">
+  <meta name="author" content="Haonp">
+  <link rel="canonical" href="https://bili.haonp.top">
 
+  <!-- ===== 图标与 Apple 桌面模式适配 ===== -->
+  <link rel="icon" href="favicon.png" type="image/png">
+  <link rel="apple-touch-icon" sizes="180x180" href="favicon.png">
+  <meta name="apple-mobile-web-app-title" content="Bili等级计算器">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+
+  <!-- ===== 外部字体与图标资源 ===== -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preconnect" href="https://cdn.staticfile.org">
+  <link rel="stylesheet" href="https://cdn.staticfile.org/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=ZCOOL+KuaiLe&family=Noto+Sans+SC:wght@400;500;700&display=swap">
+
+  <!-- ===== 站点样式 ===== -->
+  <link rel="stylesheet" href="styles.css">
+
+  <!-- 主题闪烁防护：在样式表加载后、页面渲染前同步已保存的主题 -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('theme');
+        var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.setAttribute('theme', saved || (prefersDark ? 'night' : 'day'));
+      } catch (e) {
+        document.documentElement.setAttribute('theme', 'day');
+      }
+    })();
+  </script>
 </head>
 
 <body>
-    <h1>Bili等级计算器</h1>
+  <main id="main-content" class="content">
+    <!-- ====================================================================
+         Hero：头像、渐变标题、功能标签、打字机与快捷入口
+         ==================================================================== -->
+    <section id="home" class="section hero-section" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <div class="hero-profile">
+          <div class="hero-avatar-wrapper">
+            <img class="hero-avatar" src="favicon.png" alt="Bili等级计算器图标" width="120" height="120" decoding="async">
+            <div class="hero-avatar-glow" aria-hidden="true"></div>
+          </div>
 
-    <div class="card">
-        <!-- 每日任务 -->
-        <div class="section">
-            <div class="section-title">每日任务</div>
-            <div class="list">
-                <div class="item">
-                    <label><input type="checkbox" id="doLogin" checked><span>登录+5</span></label>
-                </div>
-                <div class="item">
-                    <label><input type="checkbox" id="doWatch" checked><span>观看+5</span></label>
-                </div>
-                <div class="item">
-                    <label><input type="checkbox" id="doShare" checked><span>分享+5</span></label>
-                </div>
-
+          <div class="hero-text">
+            <div class="hero-title">
+              <span class="emoji-wrapper" aria-hidden="true"><i class="fa-solid fa-hand wave-emoji"></i></span>
+              <h1 id="hero-title" data-text="Bili等级计算器">Bili等级计算器</h1>
             </div>
-        </div>
-    </div>
 
-    <div class="card" style="margin-top: 15px">
-        <div class="section">
-            <div class="section-title">大会员</div>
-            <div class="item">
-                <label><input type="checkbox" id="doVip"><span>大会员领取+10</span></label>
+            <div class="hero-description">
+              <p class="subtitle">代码，让升级更快!</p>
+              <ul class="role-tags" aria-label="功能特性">
+                <li class="role-tag"><i class="fas fa-calculator" aria-hidden="true"></i>经验测算</li>
+                <li class="role-tag"><i class="fas fa-list-check" aria-hidden="true"></i>每日任务</li>
+                <li class="role-tag"><i class="fas fa-coins" aria-hidden="true"></i>硬币规划</li>
+                <li class="role-tag"><i class="fas fa-crown" aria-hidden="true"></i>大会员加成</li>
+              </ul>
             </div>
-            <label style="font-size:14px;color:var(--sub);margin-top:12px;display:block">大会员剩余天数</label>
-            <input class="inp" id="vipLeft" type="number" min="0" value="0">
+
+            <!--
+            <div class="typing-container" aria-live="polite">
+              <span class="typing-prefix">热爱</span>
+              <span class="typing-text"><span class="typed">计算</span></span>
+            </div>
+            -->
+
+            <div class="hero-links">
+              <a href="#basic" class="hero-link primary" style="border-radius: 100px;">
+                <i class="fas fa-rocket" aria-hidden="true"></i>开始计算
+              </a>
+              <a href="https://haonp.top" target="_blank" rel="noopener noreferrer" class="hero-link secondary" style="border-radius: 100px;">
+                <i class="fa-solid fa-house" aria-hidden="true"></i>Haoの主页
+              </a>
+            </div>
+          </div>
         </div>
-    </div>
+      </div>
+    </section>
 
-    <div class="card" style="margin: 15px;">
-        <!-- 基础数据 -->
-        <div class="section">
-            <div class="section-title">基础数据</div>
-            <label style="font-size:14px;color:var(--sub)">当前经验值</label>
-            <input class="inp" id="expNow" type="number" min="0" value="200">
-            <label style="font-size:14px;color:var(--sub);margin-top:12px;display:block">持有硬币（如硬币不足以支撑，默认后面投币1枚）</label>
-            <input class="inp" id="coinNow" type="number" min="0" value="0">
-            <label style="font-size:14px;color:var(--sub);margin-top:12px;display:block">每日投币</label>
-            <select class="inp" id="coinPerDay">
-                <option value="0" selected>0 枚</option>
-                <option value="1">1 枚</option>
-                <option value="2">2 枚</option>
-                <option value="3">3 枚</option>
-                <option value="4">4 枚</option>
-                <option value="5">5 枚</option>
-            </select>
+    <!-- ====================================================================
+         计算器主体：左侧参数配置，右侧实时结果
+         ==================================================================== -->
+    <section id="calculator" class="section calculator-section" aria-label="等级计算器">
+      <div class="calc-grid">
+        <div class="calc-col">
+          <!-- 每日任务 -->
+          <div id="daily" class="card calc-card">
+            <h2><i class="fas fa-list-check" aria-hidden="true"></i>每日任务</h2>
+            <div class="task-list">
+              <label class="task-item">
+                <input type="checkbox" id="doLogin" checked>
+                <span class="task-checkbox" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <span class="task-label"><i class="fas fa-right-to-bracket" aria-hidden="true"></i>每日登录</span>
+                <span class="task-exp">+5</span>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" id="doWatch" checked>
+                <span class="task-checkbox" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <span class="task-label"><i class="fas fa-play" aria-hidden="true"></i>观看视频</span>
+                <span class="task-exp">+5</span>
+              </label>
+              <label class="task-item">
+                <input type="checkbox" id="doShare" checked>
+                <span class="task-checkbox" aria-hidden="true"><i class="fas fa-check"></i></span>
+                <span class="task-label"><i class="fas fa-share-nodes" aria-hidden="true"></i>分享视频</span>
+                <span class="task-exp">+5</span>
+              </label>
+            </div>
+            <p class="card-tip"><i class="fas fa-circle-info" aria-hidden="true"></i>每日任务满额共 15 经验，勾选即参与计算</p>
+          </div>
 
-            <label style="font-size:14px;color:var(--sub);margin-top:12px;display:block">目标等级</label>
-            <select class="inp" id="targetLv">
-                <option value="1">Lv1</option>
-                <option value="2">Lv2</option>
-                <option value="3">Lv3</option>
-                <option value="4">Lv4</option>
-                <option value="5">Lv5</option>
-                <option value="6" selected>Lv6</option>
-            </select>
+          <!-- 大会员 -->
+          <div id="vip" class="card calc-card">
+            <h2><i class="fas fa-crown" aria-hidden="true"></i>大会员</h2>
+            <label class="task-item vip-task">
+              <input type="checkbox" id="doVip">
+              <span class="task-checkbox" aria-hidden="true"><i class="fas fa-check"></i></span>
+              <span class="task-label">大会员每日领取</span>
+              <span class="task-exp">+10</span>
+            </label>
+            <div class="field">
+              <label for="vipLeft">大会员剩余天数</label>
+              <div class="input-wrap">
+                <input class="inp" id="vipLeft" type="number" min="0" value="0">
+                <span class="input-unit">天</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- 基础数据 -->
+          <div id="basic" class="card calc-card">
+            <h2><i class="fas fa-sliders" aria-hidden="true"></i>基础数据</h2>
+            <div class="field">
+              <label for="expNow">当前经验值</label>
+              <div class="input-wrap">
+                <input class="inp" id="expNow" type="number" min="0" value="200">
+                <span class="input-unit">EXP</span>
+              </div>
+            </div>
+            <div class="field">
+              <label for="coinNow">持有硬币</label>
+              <div class="input-wrap">
+                <input class="inp" id="coinNow" type="number" min="0" value="0">
+                <span class="input-unit">枚</span>
+              </div>
+              <p class="field-hint">如硬币不足以支撑，默认后面投币 1 枚</p>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="coinPerDay">每日投币</label>
+                <div class="select-wrap">
+                  <select class="inp" id="coinPerDay">
+                    <option value="0" selected>0 枚</option>
+                    <option value="1">1 枚</option>
+                    <option value="2">2 枚</option>
+                    <option value="3">3 枚</option>
+                    <option value="4">4 枚</option>
+                    <option value="5">5 枚</option>
+                  </select>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </div>
+              </div>
+              <div class="field">
+                <label for="targetLv">目标等级</label>
+                <div class="select-wrap">
+                  <select class="inp" id="targetLv">
+                    <option value="1">Lv1</option>
+                    <option value="2">Lv2</option>
+                    <option value="3">Lv3</option>
+                    <option value="4">Lv4</option>
+                    <option value="5">Lv5</option>
+                    <option value="6" selected>Lv6</option>
+                  </select>
+                  <i class="fas fa-chevron-down" aria-hidden="true"></i>
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
-    </div>
 
-    <button class="btn" onclick="calc()">计算所需天数</button>
+        <div class="calc-col">
+          <!-- 计算结果 -->
+          <div id="result" class="card calc-card result-card">
+            <h2><i class="fas fa-chart-line" aria-hidden="true"></i>计算结果</h2>
 
-    <div class="card" style="margin: 15px;">
-        <!-- 结果 -->
-        <div id="output" class="section result" style="display:none">
-            <h3 id="resTitle"></h3>
-            <div id="resCoin"></div>
-            <div id="resBody"></div>
-            <div class="bar">
+            <button class="btn" id="calcBtn" type="button" onclick="calc()">
+              <i class="fas fa-calculator" aria-hidden="true"></i>计算所需天数
+            </button>
+
+            <div id="output" class="result-panel" style="display:none" aria-live="polite">
+              <div class="result-badge"><i class="fas fa-flag-checkered" aria-hidden="true"></i>升级预估</div>
+              <h3 id="resTitle" class="result-title"></h3>
+              <div id="resCoin" class="result-note"></div>
+              <div id="resBody" class="result-formula"></div>
+
+              <ul class="lv-steps" id="lvSteps" aria-label="等级阶梯"></ul>
+
+              <div class="progress-head">
+                <span id="progressText">当前等级进度</span>
+                <span id="progressPercent">0%</span>
+              </div>
+              <div class="bar" role="progressbar" aria-label="当前等级经验进度" aria-valuemin="0" aria-valuemax="100">
                 <div id="bar"></div>
+              </div>
             </div>
+
+            <div class="result-empty" id="resultEmpty">
+              <i class="fas fa-wand-magic-sparkles" aria-hidden="true"></i>
+              <p>调整左侧参数，即刻查看升级所需天数</p>
+            </div>
+          </div>
         </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       悬浮操作按钮（FAB）
+       ====================================================================== -->
+  <button class="fab back-to-top" type="button" data-fab-action="top" aria-label="返回顶部">
+    <span class="fab-icon" aria-hidden="true">↑</span>
+  </button>
+
+  <button class="fab theme-toggle" type="button" data-fab-action="theme" aria-label="切换主题" aria-pressed="false">
+    <i class="fa-solid fa-sun fab-icon" id="theme-icon" aria-hidden="true"></i>
+  </button>
+
+  <!-- ======================================================================
+       页脚：波浪装饰、站点标识、计时器与备案信息
+       ====================================================================== -->
+  <footer>
+    <div class="footer-waves" aria-hidden="true">
+      <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none">
+        <defs>
+          <path id="wave-path" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+        </defs>
+        <g class="wave-parallax">
+          <use href="#wave-path" x="50" y="3" fill="rgba(52, 152, 219, 0.1)"></use>
+        </g>
+        <g class="wave-parallax" opacity="0.5">
+          <use href="#wave-path" x="50" y="0" fill="rgba(46, 204, 113, 0.1)"></use>
+        </g>
+        <g class="wave-parallax" opacity="0.3">
+          <use href="#wave-path" x="50" y="6" fill="rgba(155, 89, 182, 0.1)"></use>
+        </g>
+      </svg>
     </div>
 
-<footer>
-    <div class="footer-info">
-        <p class="footer-copyright">Copyright © 2025 <a href="" style="text-decoration: none;color: #007aff;">Hao.</a></p>
-    </div>
-    <div class="footer-links">
-        <a class="footer-link" id="timer">
-            <i class="fa-regular fa-clock" style="color: var(--text-primary)"></i>
-            <div>
-                <span id="days">0</span>天
-                <span id="hours">0</span>时
-                <span id="minutes">0</span>分
-                <span id="seconds">0</span>秒
-            </div>
-        </a>
-        <a href="https://icp.gov.moe/?keyword=20255055" target="_blank" class="footer-link">
-            <img src="https://icp.gov.moe/images/ico64.png">
-            萌ICP备20255055号
-        </a>
-        <a href="https://github.com/Hao-np/myhome.github.io" target="_blank" class="footer-link">
-            <i class="fa-brands fa-github" style="color: var(--text-primary)"></i>
+    <div class="footer-content">
+      <div class="footer-divider" aria-hidden="true"></div>
+      <div class="footer-main">
+        <div class="footer-info">
+          <div class="footer-logo">
+            <span class="logo-text">Bili</span>
+            <span class="logo-dot" aria-hidden="true"></span>
+            <span class="logo-text">Top</span>
+          </div>
+          <p class="footer-copyright">Copyright © 2025 <a class="inline-link" href="https://haonp.top">Hao.</a></p>
+        </div>
+
+        <div class="footer-links">
+          <a class="footer-link" id="timer" aria-label="站点运行时间">
+            <i class="fa-regular fa-clock" aria-hidden="true"></i>
+            <span>
+              <span id="days">0</span>天
+              <span id="hours">0</span>时
+              <span id="minutes">0</span>分
+              <span id="seconds">0</span>秒
+            </span>
+          </a>
+          <a href="https://icp.gov.moe/?keyword=20255055" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <img src="https://icp.gov.moe/images/ico64.png" alt="萌 ICP 备案图标" width="16" height="16" loading="lazy">
+            <span>萌ICP备20255055号</span>
+          </a>
+          <a href="https://github.com/Hao-np/myhome.github.io" target="_blank" rel="noopener noreferrer" class="footer-link">
+            <i class="fa-brands fa-github" aria-hidden="true"></i>
             <span>GitHub 提供搭建支持</span>
-        </a>
+          </a>
+        </div>
+      </div>
     </div>
-</footer>
+  </footer>
 
-    <script src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 
 </html>

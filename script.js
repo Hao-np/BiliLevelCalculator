@@ -4,7 +4,7 @@
  * 包含：
  *   1. 等级升级天数计算（保留原算法，增加实时计算与等级阶梯展示）
  *   2. 打字机效果：循环展示关键词，兼容「减少动态效果」偏好
- *   3. 悬浮按钮：返回顶部 / 底部、日间与夜间主题切换
+ *   3. 悬浮按钮由独立 fab-button.js 负责
  *   4. 站点运行计时器
  */
 (() => {
@@ -154,8 +154,6 @@
   const TYPING_DELAY = 100;
   const ERASING_DELAY = 50;
   const NEW_TEXT_DELAY = 2000;
-  const THEME_STORAGE_KEY = 'theme';
-  const TOP_THRESHOLD = 10;
   /** 站点开始搭建的时间：2025 年 1 月 1 日（Date 月份从 0 开始，12 表示 1 月） */
   const START_DATE = new Date(2024, 12, 1, 0, 0, 0);
 
@@ -214,93 +212,7 @@
   }
 
   /* ========================================================================
-     4. 悬浮按钮与主题切换
-     ======================================================================== */
-  const store = {
-    memory: null,
-    get(key) {
-      try { return localStorage.getItem(key); } catch (_) { return this.memory; }
-    },
-    set(key, value) {
-      this.memory = value;
-      try { localStorage.setItem(key, value); } catch (_) { /* 隐私模式降级 */ }
-    }
-  };
-
-  const html = document.documentElement;
-
-  function syncThemeButton(isNight) {
-    const btn = document.querySelector('[data-fab-action="theme"]');
-    if (!btn) return;
-    const icon = btn.querySelector('#theme-icon');
-    if (icon) {
-      icon.classList.toggle('fa-moon', isNight);
-      icon.classList.toggle('fa-sun', !isNight);
-    }
-    btn.setAttribute('aria-pressed', String(isNight));
-    btn.setAttribute('aria-label', isNight ? '切换到日间主题' : '切换到夜间主题');
-  }
-
-  function initTheme() {
-    const saved = store.get(THEME_STORAGE_KEY);
-    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-    const initial = saved === 'night' || saved === 'day' ? saved : (prefersDark ? 'night' : 'day');
-
-    html.setAttribute('theme', initial);
-    syncThemeButton(initial === 'night');
-
-    const mediaQuery = window.matchMedia('(prefers-color-scheme: dark)');
-    mediaQuery.addEventListener('change', (event) => {
-      if (store.get(THEME_STORAGE_KEY)) return;
-      const next = event.matches ? 'night' : 'day';
-      html.setAttribute('theme', next);
-      syncThemeButton(next === 'night');
-    });
-  }
-
-  function initBackToTopIcon() {
-    const topBtn = document.querySelector('.fab[data-fab-action="top"]');
-    if (!topBtn) return;
-    const icon = topBtn.querySelector('.fab-icon');
-    let ticking = false;
-
-    function toggleIcon() {
-      const isTop = window.scrollY < TOP_THRESHOLD;
-      if (icon) icon.textContent = isTop ? '↓' : '↑';
-      topBtn.setAttribute('aria-label', isTop ? '滑动到底部' : '返回顶部');
-    }
-
-    toggleIcon();
-    window.addEventListener('scroll', () => {
-      if (ticking) return;
-      ticking = true;
-      requestAnimationFrame(() => {
-        toggleIcon();
-        ticking = false;
-      });
-    }, { passive: true });
-  }
-
-  function bindFabActions() {
-    document.addEventListener('click', (event) => {
-      const btn = event.target.closest('.fab[data-fab-action]');
-      if (!btn) return;
-      const action = btn.dataset.fabAction;
-      if (action === 'top') {
-        const isTop = window.scrollY < TOP_THRESHOLD;
-        window.scrollTo({ top: isTop ? document.body.scrollHeight : 0, behavior: 'smooth' });
-      } else if (action === 'theme') {
-        const isNight = html.getAttribute('theme') === 'night';
-        const nextTheme = isNight ? 'day' : 'night';
-        html.setAttribute('theme', nextTheme);
-        syncThemeButton(nextTheme === 'night');
-        store.set(THEME_STORAGE_KEY, nextTheme);
-      }
-    });
-  }
-
-  /* ========================================================================
-     5. 站点运行计时器
+     4. 站点运行计时器
      ======================================================================== */
   function initSiteTimer() {
     const fields = {
@@ -338,9 +250,6 @@
   function init() {
     initCalculator();
     initTypewriter();
-    initTheme();
-    initBackToTopIcon();
-    bindFabActions();
     initSiteTimer();
   }
 

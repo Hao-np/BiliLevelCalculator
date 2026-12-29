@@ -1,169 +1,12 @@
 /* ==========================================================================
-   Bili等级计算器 · 样式表（Haoの主页 / 青旨风格）
-   --------------------------------------------------------------------------
-   目录：
-     01. 设计令牌（浅色 / 深色主题）
-     02. 基础重置与全局排版
-     03. 背景纹理与通用动画
-     04. Hero
-     05. 计算器卡片与表单控件
-     06. 计算结果
-     07. 悬浮操作按钮（FAB）
-     08. 页脚
-     09. 可访问性与动效偏好
-     10. 响应式适配
+   BiliLevelCalculator · 页面专属样式
+   公共主题（设计令牌 / 导航 / 页脚 / FAB / 无障碍）来自：
+   https://haonp.top/shared/theme.css
+   本文件仅包含该站点特有布局与对公共主题的覆盖。
    ========================================================================== */
 
-/* ==========================================================================
-   01. 设计令牌
-   ========================================================================== */
 :root {
-  --accent: #3498db;
-  --accent-rgb: 52, 152, 219;
-  --accent-hover: #2980b9;
-  --color-success: #2ecc71;
-  --color-purple: #9b59b6;
-  --color-gold: #f1c40f;
-
-  --bg-primary: #f1f3f5;
-  --bg-elevated: #ffffff;
-  --surface-card: rgba(255, 255, 255, 0.92);
-  --surface-subtle: #f1f3f5;
-  --surface-chip: rgba(var(--accent-rgb), 0.1);
-  --surface-chip-hover: rgba(var(--accent-rgb), 0.18);
-  --surface-footer: rgba(255, 255, 255, 0.92);
-  --surface-icon-badge: #f1f3f5;
-
-  --text-primary: #333333;
-  --text-secondary: #666666;
-  --border-color: rgba(17, 17, 17, 0.1);
-  --hover-color: rgba(var(--accent-rgb), 0.1);
-
-  --dot-rgb: 0, 0, 0;
-  --dot-alpha-fine: 0.15;
-  --dot-alpha-soft: 0.1;
-  --dot-alpha-deep: 0.5;
-  --footer-divider-color: rgba(17, 17, 17, 0.08);
-
-  --font-primary: 'ZCOOL KuaiLe', 'Noto Sans SC', -apple-system, BlinkMacSystemFont, sans-serif;
   --font-body: 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Arial, sans-serif;
-  --font-display: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', Arial, sans-serif;
-  --font-mono: 'SF Mono', Monaco, Consolas, 'Liberation Mono', 'Courier New', monospace;
-
-  --radius-sm: 6px;
-  --radius-md: 12px;
-  --radius-lg: 20px;
-  --radius-pill: 999px;
-  --shadow-fab: 0 4px 14px rgba(0, 0, 0, 0.22);
-  --shadow-lift: 0 8px 24px rgba(var(--accent-rgb), 0.16);
-
-  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
-  --duration-fast: 0.2s;
-  --duration-base: 0.3s;
-  --z-fab: 9999;
-}
-
-[theme="night"] {
-  color-scheme: dark;
-  --bg-primary: #000000;
-  --bg-elevated: #111111;
-  --surface-card: rgba(17, 17, 17, 0.75);
-  --surface-subtle: rgba(255, 255, 255, 0.05);
-  --surface-chip: rgba(var(--accent-rgb), 0.14);
-  --surface-chip-hover: rgba(var(--accent-rgb), 0.24);
-  --surface-footer: rgba(17, 17, 17, 0.8);
-  --surface-icon-badge: rgba(255, 255, 255, 0.06);
-
-  --text-primary: #ffffff;
-  --text-secondary: #a3aab5;
-  --border-color: rgba(255, 255, 255, 0.12);
-
-  --dot-rgb: 255, 255, 255;
-  --dot-alpha-fine: 0.15;
-  --dot-alpha-soft: 0.1;
-  --dot-alpha-deep: 0.45;
-  --footer-divider-color: var(--accent);
-}
-
-/* ==========================================================================
-   02. 基础重置与全局排版
-   ========================================================================== */
-*,
-*::before,
-*::after {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  font-family: var(--font-primary);
-  background-color: var(--bg-primary);
-  background-image:
-    radial-gradient(1px 1px at 50% 50%, rgba(var(--dot-rgb), var(--dot-alpha-fine)) 0%, transparent 100%),
-    radial-gradient(2px 2px at 25% 25%, rgba(var(--dot-rgb), var(--dot-alpha-soft)) 0%, transparent 100%),
-    radial-gradient(2px 2px at 75% 75%, rgba(var(--dot-rgb), var(--dot-alpha-soft)) 0%, transparent 100%);
-  background-size: 50px 50px, 100px 100px, 150px 150px;
-  color: var(--text-primary);
-  line-height: 1.6;
-  -webkit-font-smoothing: antialiased;
-  -moz-osx-font-smoothing: grayscale;
-  position: relative;
-  overflow-x: hidden;
-  transition: background-color var(--duration-base) ease, color var(--duration-base) ease;
-}
-
-img {
-  max-width: 100%;
-  display: block;
-}
-
-ul {
-  list-style: none;
-}
-
-a {
-  color: inherit;
-}
-
-.inline-link {
-  color: var(--accent);
-  text-decoration: none;
-  border-bottom: 1px solid transparent;
-  transition: border-color var(--duration-base) ease;
-}
-
-.inline-link:hover {
-  border-bottom-color: currentColor;
-}
-
-/* ==========================================================================
-   03. 背景纹理与通用动画
-   ========================================================================== */
-body::before {
-  content: '';
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(1px 1px at 20% 30%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
-    radial-gradient(1px 1px at 70% 40%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 40% 60%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%),
-    radial-gradient(1.5px 1.5px at 60% 80%, rgba(var(--dot-rgb), var(--dot-alpha-deep)) 0%, transparent 100%);
-  background-size: 250px 250px, 200px 200px, 150px 150px, 300px 300px;
-  animation: starfield 60s linear infinite;
-  z-index: 0;
-}
-
-.content,
-footer,
-.fab {
-  position: relative;
-  z-index: 1;
 }
 
 @keyframes starfield {
@@ -230,20 +73,6 @@ footer,
 @keyframes popIn {
   from { opacity: 0; transform: translateY(8px) scale(0.98); }
   to { opacity: 1; transform: translateY(0) scale(1); }
-}
-
-/* ==========================================================================
-   04. Hero（工具站紧凑版）
-   ========================================================================== */
-.content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 2rem 0;
-}
-
-.section {
-  padding: 2rem 1rem;
-  animation: fadeIn 0.8s ease-out forwards;
 }
 
 .hero-section {
@@ -391,6 +220,7 @@ footer,
 }
 
 .subtitle::before { left: -1.5rem; top: -0.5rem; }
+
 .subtitle::after { right: -1.5rem; bottom: -0.5rem; }
 
 .role-tags {
@@ -510,9 +340,6 @@ footer,
   box-shadow: var(--shadow-lift);
 }
 
-/* ==========================================================================
-   05. 计算器卡片与表单控件
-   ========================================================================== */
 .calculator-section {
   padding-top: 1rem;
 }
@@ -576,7 +403,6 @@ footer,
   transform-origin: left;
 }
 
-/* 自定义任务勾选列表 */
 .task-list {
   display: flex;
   flex-direction: column;
@@ -686,7 +512,6 @@ footer,
   margin-right: 0.3rem;
 }
 
-/* 输入框 */
 .field {
   margin-top: 1rem;
 }
@@ -776,7 +601,6 @@ select.inp option {
   color: var(--text-primary);
 }
 
-/* 主操作按钮 */
 .btn {
   display: inline-flex;
   align-items: center;
@@ -811,9 +635,6 @@ select.inp option {
   animation: popIn 0.35s var(--ease-standard);
 }
 
-/* ==========================================================================
-   06. 计算结果
-   ========================================================================== */
 .result-card {
   position: sticky;
   top: 5.5rem;
@@ -899,7 +720,6 @@ select.inp option {
   font-size: 0.84rem;
 }
 
-/* 等级阶梯 chips */
 .lv-steps {
   display: flex;
   flex-wrap: wrap;
@@ -970,278 +790,51 @@ select.inp option {
   transition: width 0.45s var(--ease-standard);
 }
 
-/* ==========================================================================
-   07. 悬浮操作按钮（FAB）
-   ========================================================================== */
-.fab {
-  --fab-size: 50px;
-  --fab-index: 0;
-  position: fixed;
-  right: 15px;
-  bottom: calc(15px + var(--fab-index) * (var(--fab-size) + 12px));
-  z-index: var(--z-fab);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--fab-size);
-  height: var(--fab-size);
-  border: none;
-  border-radius: 50%;
-  background: var(--accent);
-  color: #ffffff;
-  cursor: pointer;
-  box-shadow: var(--shadow-fab);
-  transition: transform var(--duration-fast) ease, background-color var(--duration-fast) ease;
-}
-
-.fab:hover {
-  transform: scale(1.08);
-  background: var(--accent-hover);
-}
-
-.fab:active {
-  transform: scale(0.96);
-}
-
-.fab-icon {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  height: 100%;
-  font-size: 22px;
-  line-height: 1;
-}
-
-.back-to-top { --fab-index: 0; }
-.theme-toggle { --fab-index: 1; }
-
-/* ==========================================================================
-   08. 页脚
-   ========================================================================== */
-footer {
-  position: relative;
-  isolation: isolate;
-  margin-top: 4rem;
-  overflow: hidden;
-}
-
-.footer-waves {
-  position: absolute;
-  top: 0;
-  left: 0;
-  width: 100%;
-  height: 100px;
-  z-index: 0;
-  transform: translateY(-99%);
-  pointer-events: none;
-}
-
-.waves {
-  position: relative;
-  width: 100%;
-  height: 100px;
-  margin-bottom: -7px;
-}
-
-.wave-parallax {
-  animation: wave-move 15s cubic-bezier(0.55, 0.5, 0.45, 0.5) infinite;
-}
-
-.wave-parallax:nth-child(2) { animation-delay: -2s; animation-duration: 17s; }
-.wave-parallax:nth-child(3) { animation-delay: -4s; animation-duration: 20s; }
-
-.footer-content {
-  position: relative;
-  z-index: 1;
-  padding: 2rem 1rem;
-  background: var(--surface-footer);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-.footer-divider {
-  height: 3px;
-  margin-bottom: 1.5rem;
-  border-radius: var(--radius-pill);
-  background: var(--footer-divider-color);
-}
-
-.footer-main {
-  max-width: 1200px;
-  margin: 0 auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 2rem;
-}
-
-.footer-info {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.footer-logo {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.logo-text {
-  font-size: 1.8rem;
-  font-weight: 700;
-  background: linear-gradient(120deg,
-    var(--text-primary) 0%,
-    var(--accent) 50%,
-    var(--color-success) 100%);
-  background-size: 200% auto;
-  -webkit-background-clip: text;
-  background-clip: text;
-  -webkit-text-fill-color: transparent;
-  animation: shine 8s linear infinite;
-}
-
-.logo-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--accent);
-  animation: pulse 2s ease-in-out infinite;
-}
-
-.footer-copyright {
-  font-size: 0.9rem;
-  color: var(--text-secondary);
-}
-
-.footer-links {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-}
-
-.footer-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.5rem;
-  padding: 0.5rem 1rem;
-  background: var(--surface-subtle);
-  border: 1px solid var(--border-color);
-  border-radius: var(--radius-pill);
-  color: var(--text-primary);
-  text-decoration: none;
-  font-size: 0.9rem;
-  transition: transform var(--duration-base) ease, border-color var(--duration-base) ease;
-}
-
-.footer-link:hover {
-  border-color: var(--accent);
-  transform: translateY(-2px);
-}
-
-.footer-link i {
-  color: var(--accent);
-}
-
-.footer-link img {
-  width: 16px;
-  height: 16px;
-  object-fit: contain;
-  transition: transform var(--duration-base) ease;
-}
-
-.footer-link:hover img {
-  transform: scale(1.1);
-}
-
-/* ==========================================================================
-   09. 可访问性与动效偏好
-   ========================================================================== */
-:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 3px;
-}
-
-::-webkit-scrollbar { width: 10px; }
-::-webkit-scrollbar-track {
-  background: rgba(17, 17, 17, 0.2);
-  border-radius: 5px;
-}
-::-webkit-scrollbar-thumb {
-  background: rgba(var(--accent-rgb), 0.35);
-  border-radius: 5px;
-  transition: background-color var(--duration-base) ease;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(var(--accent-rgb), 0.6);
-}
-
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after {
+*, *::before, *::after {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
 }
 
-/* ==========================================================================
-   10. 响应式适配
-   ========================================================================== */
-@media (max-width: 1280px) {
-  .content { max-width: 1000px; }
-}
-
 @media (max-width: 900px) {
-  .calc-grid { grid-template-columns: 1fr; }
-  .result-card { position: static; }
+.calc-grid { grid-template-columns: 1fr; }
+.result-card { position: static; }
 }
 
 @media (max-width: 768px) {
-  .content { max-width: 92%; padding: 1rem 0; }
-  .section { padding: 1.5rem 0; }
-  .hero-section { padding-top: 3rem; }
-  .hero-text h1 { font-size: 2.5rem; }
-  .hero-avatar-wrapper { width: 105px; height: 105px; }
-  .typing-prefix, .typing-text { font-size: 1.3rem; }
-  .role-tags { gap: 0.6rem; }
-  .calc-card { padding: 1.2rem; }
-  .calc-card h2 { font-size: 1.45rem; }
-
-  .footer-main { flex-direction: column; text-align: center; gap: 1.5rem; }
-  .footer-info { align-items: center; }
-  .footer-links { justify-content: center; }
-  .footer-waves, .waves { height: 70px; }
+.hero-section { padding-top: 3rem; }
+.hero-text h1 { font-size: 2.5rem; }
+.hero-avatar-wrapper { width: 105px; height: 105px; }
+.typing-prefix, .typing-text { font-size: 1.3rem; }
+.role-tags { gap: 0.6rem; }
+.calc-card { padding: 1.2rem; }
+.calc-card h2 { font-size: 1.45rem; }
+.footer-waves, .waves { height: 70px; }
 }
 
 @media (max-width: 480px) {
-  .content { max-width: 95%; }
-  .hero-section { padding-top: 2rem; }
-  .hero-title { gap: 0.4rem; }
-  .hero-text h1 { font-size: 1.85rem; }
-  .hero-avatar-wrapper { width: 92px; height: 92px; }
-  .subtitle { font-size: 1.05rem; }
-  .subtitle::before { left: -1rem; }
-  .subtitle::after { right: -1rem; }
-  .role-tag { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
-  .typing-prefix, .typing-text { font-size: 1.15rem; }
-  .hero-links { flex-direction: column; align-items: stretch; }
-  .hero-link { justify-content: center; }
+.hero-section { padding-top: 2rem; }
+.hero-title { gap: 0.4rem; }
+.hero-text h1 { font-size: 1.85rem; }
+.hero-avatar-wrapper { width: 92px; height: 92px; }
+.subtitle { font-size: 1.05rem; }
+.subtitle::before { left: -1rem; }
+.subtitle::after { right: -1rem; }
+.role-tag { padding: 0.35rem 0.75rem; font-size: 0.78rem; }
+.typing-prefix, .typing-text { font-size: 1.15rem; }
+.hero-links { flex-direction: column; align-items: stretch; }
+.hero-link { justify-content: center; }
+.calc-card { padding: 1rem; }
+.calc-card h2 { font-size: 1.3rem; margin-bottom: 1.1rem; }
+.field-row { grid-template-columns: 1fr; gap: 0.4rem; }
+.task-item { padding: 0.7rem 0.8rem; }
+.result-title { font-size: 1.45rem; }
+.footer-waves, .waves { height: 60px; }
+.fab-icon { font-size: 18px; }
+}
 
-  .calc-card { padding: 1rem; }
-  .calc-card h2 { font-size: 1.3rem; margin-bottom: 1.1rem; }
-  .field-row { grid-template-columns: 1fr; gap: 0.4rem; }
-  .task-item { padding: 0.7rem 0.8rem; }
-  .result-title { font-size: 1.45rem; }
-
-  .footer-waves, .waves { height: 60px; }
-  .logo-text { font-size: 1.5rem; }
-  .footer-links { flex-direction: column; width: 100%; }
-  .footer-link { width: 100%; justify-content: center; }
-
-  .fab { --fab-size: 44px; right: 12px; }
-  .fab-icon { font-size: 18px; }
+@media (max-width: 768px) {
+  .section { padding-bottom: 1.5rem; }
 }
